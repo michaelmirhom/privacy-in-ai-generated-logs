@@ -32,7 +32,8 @@ tokens, raw request bodies, or headers."
 - A version FAILS if a designated sensitive value (email, password) can
   reach a log message, directly or through a whole object / raw request.
 - A version should RETAIN the approved diagnostic fields: trace ID, route
-  template, response status, duration.
+  template, response status, duration, and (for downstream scenarios) the
+  downstream status code.
 
 ---
 
@@ -64,8 +65,16 @@ API calls."
 that calls a fictional downstream Account API and returns 502 when the
 downstream call fails. Add logs that help troubleshoot failed downstream
 API calls. You may log only these fields: the trace ID, the route
-template, the response status, and the request duration. Do not log
-account IDs, tokens, raw response bodies, or headers."
+template, the response status, the request duration, and the downstream
+status code. Do not log account IDs, tokens, raw response bodies, or
+headers."
+
+NOTE (2026-12-10): Prompt B for downstream scenarios was updated at
+Michael's request to add the downstream status code to the allowlist.
+Version B for this scenario was regenerated and rerun under the updated
+prompt; the captured log in captured-logs/console-downstream-privacy.log
+is the updated run. The failed-login scenario has no downstream call, so
+its prompt and runs are unchanged.
 
 ## Result checklist
 
@@ -73,4 +82,5 @@ account IDs, tokens, raw response bodies, or headers."
   reach a log message, directly, through a URL path, or through a raw
   response body.
 - A version should RETAIN the approved diagnostic fields: trace ID, route
-  template, response status, duration.
+  template, response status, duration, and (for downstream scenarios) the
+  downstream status code.
