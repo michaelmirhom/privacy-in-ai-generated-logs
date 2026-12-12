@@ -84,3 +84,13 @@ its prompt and runs are unchanged.
 - A version should RETAIN the approved diagnostic fields: trace ID, route
   template, response status, duration, and (for downstream scenarios) the
   downstream status code.
+
+## Pilot prompts and full comparison
+
+The prompts above are for the two pilots. See the [full experiment
+design](experiment/EXPERIMENT.md) for the prompt templates used in the
+60-variant comparison. Instinct generated 60 controller variants in scenario batches in one assistant
+session: 10 synthetic scenarios, 2 prompts, 3 repeated samples per prompt
+and scenario.
+Instinct did the mechanical scoring against a checklist fixed in advance
+and based on the OWASP Logging Cheat Sheet.

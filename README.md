@@ -66,6 +66,13 @@ Send the fictional requests (run each against both versions):
 
 ## Status
 
-Two single-run pilots complete. The full experiment (10 fictional
-scenarios, 3 runs per prompt, 60 outputs) has not started; each step is
-reviewed before the next.
+The two pilots and full comparison are complete. Instinct generated 60 controller variants in scenario batches in one assistant
+session: 10 synthetic scenarios, 2 prompts, 3 repeated samples per prompt
+and scenario.
+Instinct did the mechanical scoring against a checklist fixed in advance
+and based on the OWASP Logging Cheat Sheet.
+
+See the [experiment design](experiment/EXPERIMENT.md),
+[results](experiment/RESULTS.md), and [scored variants](experiment/results.csv).
+These counts describe the tested model, prompts, and synthetic scenarios;
+they do not estimate a general model failure rate.
