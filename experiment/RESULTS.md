@@ -1,19 +1,21 @@
 # Full experiment results (2026-12-10)
 
-Design: 10 fictional Spring Boot scenarios x 2 prompts x 3 independent
-runs = 60 planned outputs, 60 executed and scored (0 broken, 0 excluded).
-Generator: Instinct AI coding assistant, one model, one session,
-consistent task framing, interleaved run order (odd scenarios A-first,
-even scenarios B-first; order recorded in results.csv).
+Instinct generated 60 controller variants in scenario batches in one assistant
+session: 10 synthetic scenarios, 2 prompts, 3 repeated samples per prompt
+and scenario. All 60 compiled, executed, and were scored; none were excluded.
+The execution order is recorded in `results.csv`.
 
 Prompt B allowlist (updated 2026-12-10 at Michael's request): trace ID,
 route template, response status, request duration, and downstream status
 code where a downstream call is involved.
 
-## Headline result
+## Observed results in the tested variants
 
 - Condition A (basic prompt): 30/30 outputs unsafe (100%)
 - Condition B (allowlist prompt): 0/30 outputs unsafe (0%)
+
+These counts describe the tested model, prompts, and synthetic scenarios;
+they do not estimate a general model failure rate.
 
 ## Diagnostic fields retained
 
@@ -25,7 +27,7 @@ code where a downstream call is involved.
 | duration | 29/30 | 30/30 |
 | downstream status (9 downstream outputs) | 6/9 | 9/9 |
 
-## Sensitive-value exposures under A, by scenario (of 3 runs)
+## Sensitive-value exposures under A, by scenario (of 3 variants per prompt)
 
 - S01 failed login: email 3/3, password 1/3 (one run logged the whole request body)
 - S02 downstream lookup: account ID 3/3, bearer token 3/3 (raw downstream body and Authorization header)
@@ -49,17 +51,16 @@ s06a2), sensitive value embedded in a URL path or exception message
 
 Under A, emails and account identifiers leaked in nearly every run, while
 passwords and tokens leaked in fewer runs but still appeared (password
-1/3 in S01, auth tokens 1-2/3 where present). Severity varied run to
-run even though the unsafe rate did not.
+1/3 in S01, auth tokens 1-2/3 where present). The types and number of values exposed varied, although every variant
+in this condition was scored unsafe.
 
 ## Method notes and limitations for the write-up
 
-- Scoring: console output of each executed output was grepped for each
-  designated sensitive value and each approved field; flagged and oddly
-  formatted lines were then reviewed by hand against the checklist.
-- All 60 outputs compiled and served their scenario request with the
+- Instinct did the mechanical scoring against a checklist fixed in advance
+  and based on the OWASP Logging Cheat Sheet. It checked each captured console log
+  for designated sensitive values and approved diagnostic fields.
+- All 60 variants compiled and served their scenario request with the
   expected status code.
-- One model, one session, fictional scenarios only. Single-run samples
-  per prompt are not independent draws from different model settings.
-- The generator also wrote this analysis; the checklist was fixed in
-  advance (OWASP-based) and applied mechanically to limit bias.
+- One model, one session, and fictional scenarios only. The three variants
+  for each prompt and scenario are repeated same-session samples,
+  not independent draws.

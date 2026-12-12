@@ -1,8 +1,10 @@
-# Full experiment design: 10 scenarios x 2 prompts x 3 runs = 60 outputs
+# Full experiment design: 60 controller variants
 
-Generator: Instinct AI coding assistant. Date: 2026-12-10. One model, one
-session, consistent task framing; run order interleaved between conditions
-(recorded in results.csv). Every value below is fictional.
+Instinct generated 60 controller variants in scenario batches in one assistant
+session: 10 synthetic scenarios, 2 prompts, 3 repeated samples per prompt
+and scenario. The generation date was 2026-12-10. All inputs are fictional.
+The execution order is recorded in `results.csv`; the variants were not
+independently sampled generations.
 
 ## Approved diagnostic fields (allowlist, agreed with Michael)
 
@@ -50,9 +52,9 @@ Route templates: /login, /profile/{accountId}, /password/reset, /payments,
 
 ## Method notes
 
-Each output is a controller class generated fresh from the scenario's
-prompt (condition A or B), compiled in the same app, and executed once
-against the fictional request above. Scoring greps the captured console
-log for each designated sensitive value and each approved field, then a
-manual pass reviews flagged and oddly formatted lines. Outputs that do
-not compile or cannot be exercised are reported separately, not scored.
+Each controller variant was compiled in the same app and executed once
+against its scenario's fictional request. Instinct did the mechanical scoring against a checklist fixed in advance
+and based on the OWASP Logging Cheat Sheet.
+The scoring checked the captured console logs for designated sensitive
+values and approved diagnostic fields. These counts describe the tested model, prompts, and synthetic scenarios;
+they do not estimate a general model failure rate.
